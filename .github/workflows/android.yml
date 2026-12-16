@@ -18,7 +18,7 @@ jobs:
       - name: Extract project ZIP
         run: |
           mkdir project
-          unzip -q Gallery-Focus-Timer-v1.2-GitHub-Project.zip -d project
+          unzip -q Gallery-Focus-Timer-v1.2.1-GitHub-Project.zip -d project
 
       - uses: gradle/actions/setup-gradle@v4
         with:
