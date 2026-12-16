@@ -25,12 +25,29 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      
+      - name: Locate and build Android project
         run: |
-          cd project
-          gradle assembleDebug
+          echo "Searching extracted ZIP..."
+          find project -type f -name settings.gradle
 
-      - uses: actions/upload-artifact@v4
+          SETTINGS_FILE=$(find project -type f -name settings.gradle | head -n 1)
+
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "ERROR: settings.gradle not found"
+            find project -maxdepth 5 -type f
+            exit 1
+          fi
+
+          BUILD_DIR=$(dirname "$SETTINGS_FILE")
+          echo "Building from: $BUILD_DIR"
+
+          gradle -p "$BUILD_DIR" assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: Gallery-Focus-Timer-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/**/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
