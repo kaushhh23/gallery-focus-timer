@@ -25,6 +25,31 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Fix settings.gradle
+        run: |
+          SETTINGS_FILE=$(find project -type f -name settings.gradle | head -n 1)
+
+          cat > "$SETTINGS_FILE" <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+
+          rootProject.name = "GalleryFocusTimer"
+          include ':app'
+          EOF
+
       
       - name: Locate and build Android project
         run: |
