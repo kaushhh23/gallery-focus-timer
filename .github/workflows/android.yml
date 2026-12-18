@@ -1,5 +1,5 @@
 
-name: Build Gallery Focus Timer v1.4.1
+name: Build Gallery Focus Timer v1.4.2
 
 on:
   workflow_dispatch:
@@ -21,20 +21,20 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install Gradle
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Extract v1.4.1 project
+      - name: Extract v1.4.2 project
         run: |
           mkdir -p project
-          unzip -o Gallery-Focus-Timer-v1.4.1-Complete-Project.zip -d project
+          unzip -o Gallery-Focus-Timer-v1.4.2-Approved-UI.zip -d project
 
       - name: Locate Android project
         run: |
-          SETTINGS_FILE=$(find project -type f -name settings.gradle -o -name settings.gradle.kts | head -n 1)
+          SETTINGS_FILE=$(find project -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)
 
           if [ -z "$SETTINGS_FILE" ]; then
-            echo "ERROR: settings.gradle or settings.gradle.kts not found"
+            echo "ERROR: Android Gradle settings file not found"
             exit 1
           fi
 
@@ -48,9 +48,10 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Gallery-Focus-Timer-v1.4.1
+          name: Gallery-Focus-Timer-v1.4.2-APK
           path: ${{ env.BUILD_DIR }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
 
 
 
