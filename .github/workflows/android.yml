@@ -1,5 +1,6 @@
 
-name: Build Gallery Focus Timer v1.4.5
+
+name: Build Gallery Focus Timer v1.4.9
 
 on:
   workflow_dispatch:
@@ -24,10 +25,10 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Extract v1.4.5 project
+      - name: Extract project
         run: |
           mkdir -p project
-          unzip -o Gallery-Focus-Timer-v1.4.5-Rotation-and-Layout-Fix.zip -d project
+          unzip -o Gallery-Focus-Timer-v1.4.9-Compact-Landscape-ToDo.zip -d project
 
       - name: Locate Android project
         run: |
@@ -48,7 +49,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Gallery-Focus-Timer-v1.4.5-APK
+          name: Gallery-Focus-Timer-v1.4.9-APK
           path: ${{ env.BUILD_DIR }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
